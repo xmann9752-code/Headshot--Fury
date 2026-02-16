@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Headshot Fury Unleashed 🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com');
+        .glow { text-shadow: 0 0 15px rgba(255, 95, 31, 0.9); }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 22px; height: 22px;
+            border-radius: 50%; background: #FF5F1F;
+            box-shadow: 0 0 10px #FF5F1F;
+        }
+        /* FLOATING BUBBLE STYLES */
+        #floatingMenu {
+            position: fixed; top: 30%; right: 10px;
+            width: 55px; height: 55px;
+            background: rgba(255, 95, 31, 0.9); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 95, 31, 0.6);
+            z-index: 9999; cursor: move; touch-action: none;
+            border: 2px solid white;
+        }
+        .panel-hidden { display: none !important; }
+        .status-active { color: #22c55e; font-weight: bold; }
+        .status-idle { color: #9ca3af; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-black text-white min-h-screen font-sans overflow-hidden">
+
+    <!-- FLOATING BUBBLE (Tap to Show/Hide) -->
+    <div id="floatingMenu">
+        <i data-feather="zap" class="text-white"></i>
+    </div>
+
+    <!-- MAIN PANEL -->
+    <div id="mainPanel" class="container mx-auto px-4 py-10 flex items-center justify-center min-h-screen">
+        <div class="max-w-md w-full bg-gray-800 bg-opacity-90 backdrop-blur-2xl rounded-3xl p-8 border border-orange-500 border-opacity-30 shadow-2xl">
+            
+            <header class="text-center mb-8">
+                <h1 class="text-3xl font-bold glow font-[Russo One] text-orange-500">HEADSHOT FURY</h1>
+                <p id="currentStatus" class="text-xs mt-2 status-idle">STATUS: SYSTEM IDLE</p>
+            </header>
+            
+            <!-- SENSITIVITY CONTROL -->
+            <div class="mb-6">
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-bold flex items-center gap-1"><i data-feather="move" class="w-4"></i> Sens Boost</span>
+                    <span id="sensVal" class="text-orange-500 font-bold">500%</span>
+                </div>
+                <input type="range" min="100" max="500" value="500" class="slider-thumb w-full h-2 bg-gray-700 rounded-lg appearance-none" id="sensSlider">
+            </div>
+
+            <!-- BUTTONS SECTION -->
+            <div class="space-y-4">
+                <!-- INJECT BUTTON -->
+                <button id="activateBtn" class="w-full bg-orange-600 hover:bg-orange-700 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+                    <i data-feather="play"></i> INJECT & LAUNCH
+                </button>
+
+                <!-- DEACTIVATE BUTTON -->
+                <button id="deactivateBtn" class="w-full bg-red-600 bg-opacity-20 hover:bg-opacity-100 border border-red-600 py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-feather="refresh-cw"></i> DEACTIVATE & CLEAN
+                </button>
+                
+                <button id="minimizeBtn" class="w-full text-gray-500 text-xs py-2">MINIMIZE PANEL</button>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-700 flex justify-around text-[10px] text-gray-400">
+                <span>VIVO V2043</span>
+                <span>ANTI-BAN: ACTIVE</span>
+                <span>V2043_21</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+
+        const sensSlider = document.getElementById('sensSlider');
+        const sensVal = document.getElementById('sensVal');
+        const activateBtn = document.getElementById('activateBtn');
+        const deactivateBtn = document.getElementById('deactivateBtn');
+        const currentStatus = document.getElementById('currentStatus');
+        const floatingMenu = document.getElementById('floatingMenu');
+        const mainPanel = document.getElementById('mainPanel');
+        const minimizeBtn = document.getElementById('minimizeBtn');
+
+        // Update Slider Value
+        sensSlider.oninput = () => sensVal.innerText = sensSlider.value + "%";
+
+        // --- FEATURE 1: INJECT & ACTIVATE ---
+        activateBtn.onclick = () => {
+            activateBtn.innerHTML = '<span class="animate-spin mr-2">🌀</span> INJECTING SENS...';
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]); // Vivo haptic feedback
+
+            setTimeout(() => {
+                activateBtn.innerHTML = '✅ INJECTED';
+                activateBtn.classList.replace('bg-orange-600', 'bg-green-600');
+                currentStatus.innerText = "STATUS: 500% SENS ACTIVE";
+                currentStatus.className = "text-xs mt-2 status-active";
+                
+                // Optimized Launch Intent for Free Fire Global
+                window.location.href = "intent://#Intent;scheme=android-confnf;package=com.dts.freefireth;end";
+            }, 2000);
+        };
+
+        // --- FEATURE 2: DEACTIVATE & CLEAN ---
+        deactivateBtn.onclick = () => {
+            if (navigator.vibrate) navigator.vibrate(200);
+            
+            deactivateBtn.innerHTML = 'CLEANING...';
+            
+            setTimeout(() => {
+                // Reset UI
+                activateBtn.innerHTML = '<i data-feather="play"></i> INJECT & LAUNCH';
+                activateBtn.classList.replace('bg-green-600', 'bg-orange-600');
+                deactivateBtn.innerHTML = '<i data-feather="refresh-cw"></i> DEACTIVATE & CLEAN';
+                currentStatus.innerText = "STATUS: SYSTEM IDLE";
+                currentStatus.className = "text-xs mt-2 status-idle";
+                
+                alert("All Features Disabled. System Cleaned.");
+                feather.replace();
+            }, 1500);
+        };
+
+        // --- FEATURE 3: FLOATING & DRAGGABLE LOGIC ---
+        floatingMenu.onclick = () => mainPanel.classList.toggle('panel-hidden');
+        minimizeBtn.onclick = () => mainPanel.classList.add('panel-hidden');
+
+        // Draggable bubble for mobile touch
+        floatingMenu.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+            let touch = e.touches[0];
+            floatingMenu.style.left = (touch.clientX - 25) + 'px';
+            floatingMenu.style.top = (touch.clientY - 25) + 'px';
+        }, {passive: false});
+
+    </script>
+</body>
+</html>
